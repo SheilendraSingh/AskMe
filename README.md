@@ -1,3 +1,4 @@
+```
 # User question
      |
      v
@@ -8,13 +9,12 @@
  |     submit_answer (answer + explanation + key points)           |
  |                                                                 |
  +------------------ tool result sent back to Claude <-------------+
-
-#
+```
 Claude picks the tool, our Python code runs it, the result goes back to Claude,
 and this repeats until Claude calls `submit_answer`. This pattern is called
 **tool use** (or function calling).
 
-
+```
 #
 INGEST (once per document)                RETRIEVE + ANSWER (every question)
 
@@ -29,7 +29,8 @@ INGEST (once per document)                RETRIEVE + ANSWER (every question)
                                               v  passed to Claude as a tool result
                                           answer + explanation + (file, page) citations
 
-
+```
+```
 #
 genai-project/
 ├── app.py            # Streamlit chat UI + document upload sidebar
@@ -42,7 +43,8 @@ genai-project/
 ├── .env.example      # Template for your API key
 └── README.md
 
-
+```
+```
 #
 | File | Role |
 |------|------|
@@ -51,7 +53,7 @@ genai-project/
 | `rag.py` | The knowledge layer. Reads files, splits them into chunks, embeds them locally, stores them in ChromaDB and finds the best matches for a question. |
 | `app.py` | The face. Chat input, document upload, the agent's steps in an expander, then the answer, explanation and key points. |
 
-
+```
  #
  Setup and run
 
@@ -71,8 +73,7 @@ cp .env.example .env            # then edit .env and paste your key
 # 4. Run
 streamlit run app.py
 
-
- Try these prompts
+# Try these prompts
 
 - `What is 15% of 2,340, and explain how you calculated it?`
 - `Who won the most recent Cricket World Cup? Explain your sources.`
@@ -94,7 +95,7 @@ streamlit run app.py
 6. **Switch provider**: only `agent.py` talks to the LLM.
 
 # Troubleshooting
-
+```
 | Problem | Fix |
 |---------|-----|
 | `ANTHROPIC_API_KEY is missing` | Create `.env` from `.env.example` and add your key |
@@ -104,8 +105,9 @@ streamlit run app.py
 | PDF gives 0 chunks | It is probably a scanned image PDF with no text layer; run OCR first |
 | Answers ignore my documents | Check the sidebar shows them as indexed, and look at "Agent steps" for the relevance scores |
 | Web search returns errors | `pip install -U duckduckgo-search`; it is rate limited, so wait and retry |
-
+```
 # Tech stack
-
+```
 Python, Anthropic Claude API (tool use), Streamlit, ChromaDB (vector store),
 sentence-transformers (local embeddings), pypdf, DuckDuckGo search, python-dotenv.
+```
