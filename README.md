@@ -1,4 +1,4 @@
-User question
+# User question
      |
      v
  +--> Claude decides: need a tool? ---yes---> run tool (Python) --+
@@ -9,13 +9,13 @@ User question
  |                                                                 |
  +------------------ tool result sent back to Claude <-------------+
 
-
+#
 Claude picks the tool, our Python code runs it, the result goes back to Claude,
 and this repeats until Claude calls `submit_answer`. This pattern is called
 **tool use** (or function calling).
 
 
-
+#
 INGEST (once per document)                RETRIEVE + ANSWER (every question)
 
  PDF/TXT/MD                                question
@@ -29,6 +29,8 @@ INGEST (once per document)                RETRIEVE + ANSWER (every question)
                                               v  passed to Claude as a tool result
                                           answer + explanation + (file, page) citations
 
+
+#
 genai-project/
 ├── app.py            # Streamlit chat UI + document upload sidebar
 ├── agent.py          # The agent loop (calls Claude, runs tools, yields steps)
@@ -41,6 +43,7 @@ genai-project/
 └── README.md
 
 
+#
 | File | Role |
 |------|------|
 | `tools.py` | Defines what Claude *can* do. Each tool = JSON schema (what Claude sees) + Python function (what runs). |
@@ -48,6 +51,8 @@ genai-project/
 | `rag.py` | The knowledge layer. Reads files, splits them into chunks, embeds them locally, stores them in ChromaDB and finds the best matches for a question. |
 | `app.py` | The face. Chat input, document upload, the agent's steps in an expander, then the answer, explanation and key points. |
 
+
+ #
  Setup and run
 
 bash
@@ -76,7 +81,8 @@ streamlit run app.py
 - `Summarize the uploaded PDF in 5 bullet points and cite the pages.`
 - `Explain compound interest, then compute 50,000 at 8% for 5 years.`
 
- How to extend it
+
+# How to extend it
 
 1. **Better retrieval**: hybrid search (keyword plus vector), a reranker, query
    rewriting, metadata filters.
@@ -87,7 +93,7 @@ streamlit run app.py
 5. **Persistent chat memory**: save history to SQLite.
 6. **Switch provider**: only `agent.py` talks to the LLM.
 
-## 9. Troubleshooting
+# Troubleshooting
 
 | Problem | Fix |
 |---------|-----|
@@ -99,7 +105,7 @@ streamlit run app.py
 | Answers ignore my documents | Check the sidebar shows them as indexed, and look at "Agent steps" for the relevance scores |
 | Web search returns errors | `pip install -U duckduckgo-search`; it is rate limited, so wait and retry |
 
-## 10. Tech stack
+# Tech stack
 
 Python, Anthropic Claude API (tool use), Streamlit, ChromaDB (vector store),
 sentence-transformers (local embeddings), pypdf, DuckDuckGo search, python-dotenv.
